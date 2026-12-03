@@ -17,8 +17,8 @@ const LoginPage: React.FC = () => {
     try {
       await login(email, password);
       navigate('/dashboard');
-    } catch (err) {
-      setError('Invalid email or password');
+    } catch (err: any) {
+      setError(err?.message || 'Invalid email or password');
     }
   };
 
@@ -96,8 +96,8 @@ const LoginPage: React.FC = () => {
                 try {
                   await login('customer@example.com', 'ServiceDesk2026!');
                   navigate('/dashboard');
-                } catch {
-                  setError('Login failed');
+                } catch (err: any) {
+                  setError(err?.message || 'Login failed');
                 }
               }}
               className="px-2 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-xs font-semibold transition-colors shadow-sm"
@@ -112,8 +112,8 @@ const LoginPage: React.FC = () => {
                 try {
                   await login('agent@example.com', 'ServiceDesk2026!');
                   navigate('/dashboard');
-                } catch {
-                  setError('Login failed');
+                } catch (err: any) {
+                  setError(err?.message || 'Login failed');
                 }
               }}
               className="px-2 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg text-xs font-semibold transition-colors shadow-sm"
@@ -128,8 +128,8 @@ const LoginPage: React.FC = () => {
                 try {
                   await login('admin@example.com', 'ServiceDesk2026!');
                   navigate('/dashboard');
-                } catch {
-                  setError('Login failed');
+                } catch (err: any) {
+                  setError(err?.message || 'Login failed');
                 }
               }}
               className="px-2 py-2 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-lg text-xs font-semibold transition-colors shadow-sm"
